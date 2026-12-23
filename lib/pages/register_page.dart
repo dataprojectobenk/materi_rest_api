@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:materi_rest_api/pages/home_page.dart';
-import 'package:materi_rest_api/utils/form_validators.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -37,24 +35,6 @@ class _RegisterPageState extends State<RegisterPage> {
     });
   }
 
-  void _submitRegister() {
-    if (!(_formKey.currentState?.validate() ?? false)) {
-      return;
-    }
-
-    // Nilai input siap dikirim ke POST /auth/register:
-    // final name = _nameController.text.trim();
-    // final email = _emailController.text.trim();
-    // final password = _passwordController.text;
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const HomePage(),
-      ),
-      (route) => false,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,7 +65,6 @@ class _RegisterPageState extends State<RegisterPage> {
 
             Form(
               key: _formKey,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -100,11 +79,9 @@ class _RegisterPageState extends State<RegisterPage> {
                     textCapitalization: TextCapitalization.words,
                     textInputAction: TextInputAction.next,
                     autofillHints: const [AutofillHints.name],
-                    validator: FormValidators.validateName,
                     decoration: InputDecoration(
                       hintText: 'Contoh: Sinta Dewi',
                       prefixIcon: const Icon(Icons.person_outline),
-                      errorMaxLines: 2,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -123,11 +100,9 @@ class _RegisterPageState extends State<RegisterPage> {
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
                     autofillHints: const [AutofillHints.email],
-                    validator: FormValidators.validateEmail,
                     decoration: InputDecoration(
                       hintText: 'Contoh: sinta@kampus.ac.id',
                       prefixIcon: const Icon(Icons.email_outlined),
-                      errorMaxLines: 2,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -146,8 +121,6 @@ class _RegisterPageState extends State<RegisterPage> {
                     obscureText: _obscurePassword,
                     textInputAction: TextInputAction.done,
                     autofillHints: const [AutofillHints.newPassword],
-                    onFieldSubmitted: (_) => _submitRegister(),
-                    validator: FormValidators.validatePassword,
                     decoration: InputDecoration(
                       hintText: 'Minimal 6 karakter',
                       prefixIcon: const Icon(Icons.lock_outline),
@@ -162,7 +135,6 @@ class _RegisterPageState extends State<RegisterPage> {
                               : Icons.visibility_outlined,
                         ),
                       ),
-                      errorMaxLines: 2,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -211,7 +183,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      onPressed: _submitRegister,
+                      onPressed: () {},
                       child: const Text(
                         'Daftar Sekarang',
                         style: TextStyle(

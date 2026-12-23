@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:materi_rest_api/pages/home_page.dart';
 import 'package:materi_rest_api/pages/register_page.dart';
-import 'package:materi_rest_api/utils/form_validators.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -32,22 +30,6 @@ class _LoginPageState extends State<LoginPage> {
     setState(() {
       _obscurePassword = !_obscurePassword;
     });
-  }
-
-  void _submitLogin() {
-    if (!(_formKey.currentState?.validate() ?? false)) {
-      return;
-    }
-
-    // Nilai input siap dikirim ke POST /auth/login:
-    // final email = _emailController.text.trim();
-    // final password = _passwordController.text;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const HomePage(),
-      ),
-    );
   }
 
   @override
@@ -145,7 +127,6 @@ class _LoginPageState extends State<LoginPage> {
 
               Form(
                 key: _formKey,
-                autovalidateMode: AutovalidateMode.onUserInteraction,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -160,11 +141,9 @@ class _LoginPageState extends State<LoginPage> {
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       autofillHints: const [AutofillHints.email],
-                      validator: FormValidators.validateEmail,
                       decoration: InputDecoration(
                         hintText: 'Masukkan email kampus',
                         prefixIcon: const Icon(Icons.email_outlined),
-                        errorMaxLines: 2,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -183,8 +162,6 @@ class _LoginPageState extends State<LoginPage> {
                       obscureText: _obscurePassword,
                       textInputAction: TextInputAction.done,
                       autofillHints: const [AutofillHints.password],
-                      onFieldSubmitted: (_) => _submitLogin(),
-                      validator: FormValidators.validatePassword,
                       decoration: InputDecoration(
                         hintText: 'Masukkan password',
                         prefixIcon: const Icon(Icons.lock_outline),
@@ -199,7 +176,6 @@ class _LoginPageState extends State<LoginPage> {
                                 : Icons.visibility_outlined,
                           ),
                         ),
-                        errorMaxLines: 2,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -250,7 +226,7 @@ class _LoginPageState extends State<LoginPage> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        onPressed: _submitLogin,
+                        onPressed: () {},
                         child: const Text(
                           'Masuk',
                           style: TextStyle(
